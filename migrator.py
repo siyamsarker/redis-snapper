@@ -132,9 +132,9 @@ class RedisSnapper:
 
     def export_snapshot(self) -> None:
         """Export Redis database snapshot with progress bar and TTL preservation."""
+        snapshot_file = str(self.snap_dir / f"snapshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db")
         try:
             self.ensure_snap_dir()
-            snapshot_file = str(self.snap_dir / f"snapshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db")
             
             logger.info(f"{'[DRY RUN] Starting' if self.dry_run else 'Starting'} snapshot export to {snapshot_file}")
             logger.debug(f"Exporting to snapshot file: {snapshot_file}")
