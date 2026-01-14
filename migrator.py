@@ -15,6 +15,22 @@ from redis.exceptions import (
 from tqdm import tqdm
 import json
 
+"""
+Redis Snapper - A production-ready Redis migration and backup tool.
+
+This module provides a robust solution for exporting Redis datasets to JSON-based
+snapshot files and importing them to other Redis instances. It handles:
+- Data type preservation (Strings, Lists, Sets, Hashes, Sorted Sets)
+- TTL (Time-To-Live) preservation
+- TLS/SSL secure connections
+- Large dataset processing via batching and scanning
+- dry-run simulations
+
+Usage:
+    Run as a script: `python3 migrator.py [options]`
+    Import as module: `from migrator import RedisSnapper`
+"""
+
 # Configure logging
 def setup_logging():
     log_dir = Path("logs")
@@ -53,11 +69,36 @@ def setup_logging():
 logger = setup_logging()
 
 class RedisSnapper:
+    """Handles the export and import of Redis databases using snapshot files.
+    
+    Attributes:
+        host: Redis host address.
+        port: Redis port number.
+        db: Redis database index.
+        snap_dir: Path object for the snapshot directory.
+        dry_run: Boolean indicating if operations should be simulated.
+    """
+
     def __init__(self, host: str = 'localhost', port: int = 6379, password: Optional[str] = None,
                  ssl: bool = False, ssl_ca_certs: Optional[str] = None, ssl_keyfile: Optional[str] = None,
                  ssl_certfile: Optional[str] = None, snap_dir: str = 'snap', dry_run: bool = False,
                  db: int = 0, scan_count: int = 1000, batch_size: int = 1000):
-        """Initialize RedisSnapper with connection parameters, snapshot directory, and dry run option."""
+        """Initialize RedisSnapper with connection parameters and configuration.
+
+        Args:
+            host: Redis host address (default: 'localhost').
+            port: Redis port number (default: 6379).
+            password: Redis password for authentication.
+            ssl: Enable SSL/TLS for connection.
+            ssl_ca_certs: Path to CA certificate for TLS.
+            ssl_keyfile: Path to SSL key file.
+            ssl_certfile: Path to SSL certificate file.
+            snap_dir: Directory to store snapshot files (default: 'snap').
+            dry_run: If True, simulate operations without modifying data/files.
+            db: Redis database number (0-15).
+            scan_count: Number of keys to fetch in each SCAN iteration.
+            batch_size: Number of keys to process in each pipeline batch.
+        """
         self.host = host
         self.port = port
         self.password = password
@@ -131,7 +172,20 @@ class RedisSnapper:
             raise
 
     def export_snapshot(self) -> None:
-        """Export Redis database snapshot with progress bar and TTL preservation."""
+        """Export Redis database content to a snapshot file.
+
+        This method:
+        1. Scans the Redis database for all keys.
+        2. Exports keys in batches using DUMP for data fidelity.
+        3. Preserves TTL (expiration) values.
+        4. Writes data to a line-delimited JSON file.
+        5. Verifies the export completeness.
+
+        Raises:
+            PermissionError: If snapshot directory cannot be written to.
+            RedisError: If Redis connection or commands fail.
+            IOError: If file writing fails.
+        """
         snapshot_file = str(self.snap_dir / f"snapshot_{datetime.now().strftime('%Y%m%d_%H%M%S')}.db")
         try:
             self.ensure_snap_dir()
@@ -228,7 +282,15 @@ class RedisSnapper:
             raise
 
     def _export_batch(self, keys_batch: list, file_handle) -> None:
-        """Export a batch of keys using pipeline for efficiency."""
+        """Export a batch of keys using a pipeline for performance.
+
+        Uses Redis Pipelining to send multiple commands (TYPE, TTL, DUMP) in a single
+        network request, significantly reducing latency for large datasets.
+
+        Args:
+            keys_batch: List of keys to process.
+            file_handle: Open file handle to write the JSON lines to.
+        """
         pipeline = self.client.pipeline()
         
         # Queue commands for all keys in batch
@@ -262,7 +324,27 @@ class RedisSnapper:
         file_handle.flush()
 
     def import_snapshot(self, snapshot_file: Optional[str] = None) -> None:
-        """Import Redis database snapshot with progress bar and TTL restoration."""
+        """Import a snapshot file into the Redis database.
+
+        WARNING: This operation executes FLUSHDB on the target database, removing
+        ALL existing data before import.
+
+        The method:
+        1. Validates the snapshot file.
+        2. Clears the target database.
+        3. Reads the snapshot line-by-line.
+        4. Restores keys using RESTORE command (preserving TTL and encoding).
+        5. Uses pipelining for batch processing.
+
+        Args:
+            snapshot_file: Path to specific snapshot file. If None, uses the latest
+                          file in snap_dir.
+
+        Raises:
+            FileNotFoundError: If snapshot file doesn't exist.
+            PermissionError: If snapshot file cannot be read.
+            RedisError: If Redis commands fail.
+        """
         try:
             if not snapshot_file:
                 # Find the latest snapshot
