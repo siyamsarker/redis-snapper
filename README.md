@@ -33,7 +33,7 @@
 ### Steps
 1. **Clone the Repository**
    ```bash
-   git clone https://github.com/YOUR_USERNAME/redis-snapper.git
+   git clone https://github.com/siyamsarker/redis-snapper.git
    cd redis-snapper
    ```
 
@@ -369,7 +369,7 @@ We welcome contributions! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for deta
 ### Development Setup
 ```bash
 # Clone your fork
-git clone https://github.com/YOUR_USERNAME/redis-snapper.git
+git clone https://github.com/siyamsarker/redis-snapper.git
 cd redis-snapper
 
 # Install dependencies
@@ -412,15 +412,15 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 
 ## 📞 Support
 
-- **Issues**: [GitHub Issues](https://github.com/YOUR_USERNAME/redis-snapper/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/YOUR_USERNAME/redis-snapper/discussions)
+- **Issues**: [GitHub Issues](https://github.com/siyamsarker/redis-snapper/issues)
+- **Discussions**: [GitHub Discussions](https://github.com/siyamsarker/redis-snapper/discussions)
 - **Documentation**: This README and inline code comments
 
 ---
 
 <div align="center">
   <strong>Made with ❤️ for the Redis community</strong><br>
-  <a href="https://github.com/YOUR_USERNAME/redis-snapper/issues">Report Bug</a> •
-  <a href="https://github.com/YOUR_USERNAME/redis-snapper/issues">Request Feature</a> •
+  <a href="https://github.com/siyamsarker/redis-snapper/issues">Report Bug</a> •
+  <a href="https://github.com/siyamsarker/redis-snapper/issues">Request Feature</a> •
   <a href="CONTRIBUTING.md">Contribute</a>
 </div>

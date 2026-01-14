@@ -49,13 +49,13 @@ We are committed to providing a welcoming and inclusive environment for all cont
 1. Fork the repository on GitHub
 2. Clone your fork:
    ```bash
-   git clone https://github.com/YOUR_USERNAME/redis-snapper.git
+   git clone https://github.com/siyamsarker/redis-snapper.git
    cd redis-snapper
    ```
 
 3. Add upstream remote:
    ```bash
-   git remote add upstream https://github.com/ORIGINAL_OWNER/redis-snapper.git
+   git remote add upstream https://github.com/siyamsarker/redis-snapper.git
    ```
 
 ## 💻 Development Setup
@@ -462,7 +462,7 @@ Your contributions make redis-snapper better for everyone. We appreciate your ti
 
 - **GitHub Issues**: For bugs and features
 - **GitHub Discussions**: For questions and ideas
-- **Email**: [Your email or community contact]
+- **Email**: siyam.ts@gmail.com
 
 ---
 

@@ -19,7 +19,7 @@ Please do not open a GitHub issue for security vulnerabilities as it could expos
 
 ### 2. Report Privately
 
-Send an email to: **[your-security-email@example.com]**
+Send an email to: **siyam.ts@gmail.com**
 
 Include:
 - Description of the vulnerability
@@ -253,13 +253,6 @@ logs/*.log
 
 No vulnerabilities have been reported to date.
 
-## Security Updates
-
-Security updates will be released as patch versions (e.g., 1.0.1) and announced via:
-- GitHub Security Advisories
-- Release notes
-- CHANGELOG.md
-
 ## Credits
 
 We thank the security researchers who help keep redis-snapper secure:
@@ -267,9 +260,9 @@ We thank the security researchers who help keep redis-snapper secure:
 
 ## Contact
 
-For security concerns: **[your-security-email@example.com]**
+For security concerns: **siyam.ts@gmail.com**
 
-For general questions: [GitHub Issues](https://github.com/YOUR_USERNAME/redis-snapper/issues)
+For general questions: [GitHub Issues](https://github.com/siyamsarker/redis-snapper/issues)
 
 ---
 
