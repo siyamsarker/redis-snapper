@@ -37,7 +37,20 @@
    cd redis-snapper
    ```
 
-2. **Install Dependencies**
+2. **Set Up Virtual Environment (Recommended)**
+   It's best practice to use a virtual environment to manage dependencies:
+   ```bash
+   # Create virtual environment
+   python3 -m venv .venv
+
+   # Activate it (Mac/Linux)
+   source .venv/bin/activate
+
+   # Activate it (Windows)
+   # .venv\Scripts\activate
+   ```
+
+3. **Install Dependencies**
    ```bash
    pip install -r requirements.txt
    ```
@@ -47,7 +60,7 @@
    tqdm>=4.66.1
    ```
 
-3. **Verify Redis Server**
+4. **Verify Redis Server**
    Ensure your Redis server is running and accessible:
    ```bash
    redis-cli ping

@@ -193,11 +193,19 @@ class RedisSnapper:
                         pbar.update(len(keys_batch))
                 
                 # Verify snapshot
-                if keys_exported != total_keys:
-                    logger.warning(f"Snapshot may be incomplete: exported {keys_exported} of {total_keys} keys")
-                    logger.debug(f"Verification failed: exported {keys_exported}, expected {total_keys}")
-                else:
+                final_keys = self.client.dbsize()
+                if keys_exported == total_keys:
                     logger.debug(f"Verification successful: exported {keys_exported} keys")
+                elif keys_exported == final_keys:
+                     logger.info(f"Export completed. Keys exported: {keys_exported} (Initial: {total_keys}, Final: {final_keys}). "
+                               f"Difference due to active data changes during export.")
+                else:
+                    # If the exported count is closer to the final count, it's likely due to churn
+                    logger.warning(f"Snapshot export finished with count mismatch: exported {keys_exported} keys "
+                                 f"(Initial: {total_keys}, Final: {final_keys})")
+                    
+                    if final_keys < total_keys and keys_exported < total_keys:
+                         logger.info("Note: Database size decreased during export, suggesting key expiration or deletion.")
             
             logger.info(f"{'[DRY RUN] Completed' if self.dry_run else 'Snapshot successfully exported to'} {snapshot_file}")
             logger.debug(f"Export operation completed for {snapshot_file}")
